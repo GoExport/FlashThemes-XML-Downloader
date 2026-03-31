@@ -1,0 +1,17 @@
+{
+  "manifest_version": 2,
+  "name": "FlashThemes Movie.zip Downloader",
+  "version": "1.0.0",
+  "description": "Downloads XML for FlashThemes movies.",
+  "content_scripts": [
+    {
+      "matches": ["*://flashthemes.net/movie/*"],
+      "js": ["ft/movie.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["tabs", "activeTab"],
+  "icons": {
+    "48": "icon.png"
+  }
+}
