@@ -27,8 +27,13 @@ function GatherVariables() {
     }
   }
 
-  console.log("Extracted flashvars:", movieData);
+  // console.log("Extracted flashvars:", movieData);
   return movieData;
+}
+
+function getLoggedInUsername() {
+  var el = document.querySelector("#usernameheader");
+  return el ? el.textContent.trim() : null;
 }
 
 function createDownloadXMLButton() {
@@ -36,12 +41,20 @@ function createDownloadXMLButton() {
   if (!container) return;
   if (document.getElementById("download_movie_xml_button")) return;
 
+  var movieData = GatherVariables();
+  var movieOwner = movieData["movieOwner"];
+  var loggedInUser = getLoggedInUsername();
+
+  if (!movieOwner || !loggedInUser || movieOwner !== loggedInUser) {
+    console.log("FlashThemes-XML-Downloader: download button hidden (movieOwner=" + movieOwner + ", loggedInUser=" + loggedInUser + ")");
+    return;
+  }
+
   var newButton = document.createElement("div");
   newButton.className = "movie_action_button";
   newButton.id = "download_movie_xml_button";
   newButton.href = "javascript:void(0);";
   newButton.onclick = async function () {
-    var movieData = GatherVariables();
     var movieId = movieData["movieId"];
     var movieOwnerId = movieData["movieOwnerId"];
     if (!movieId || !movieOwnerId) {
