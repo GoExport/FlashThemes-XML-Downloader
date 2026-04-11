@@ -27,12 +27,12 @@ function GatherVariables() {
     }
   }
 
-  console.log("Extracted flashvars:", movieData);
+  // console.log("Extracted flashvars:", movieData);
   return movieData;
 }
 
 function getLoggedInUsername() {
-  var el = document.querySelector(".usernameheader");
+  var el = document.querySelector("#usernameheader");
   return el ? el.textContent.trim() : null;
 }
 
